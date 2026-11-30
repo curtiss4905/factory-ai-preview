@@ -178,6 +178,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .float{font-size:12px;padding:9px 12px}.float i{width:28px;height:28px;font-size:14px}
   .bar span{display:none}
 }
+
+/* 절감 효과 */
+.save{padding:96px 0;background:var(--navy);color:#fff}
+.save .kicker{color:#7EA6FF}
+.save .h2 em{font-style:normal;color:#7EA6FF}
+.save .sub{color:#B9C2DC}
+.save-box{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;margin-top:48px;align-items:stretch}
+.save-num{background:#16224A;border:1px solid #24315E;border-radius:22px;padding:36px 34px;display:flex;flex-direction:column;justify-content:center}
+.save-num small{font-size:15px;color:#B9C2DC;font-weight:600}
+.save-num b{display:block;font-size:clamp(42px,5.4vw,64px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:10px 0 6px;color:#fff}
+.save-num b span{color:#7EA6FF}
+.save-num p{font-size:16px;color:#D6DCEE}
+.save-num .eq{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.save-num .eq span{background:#24315E;border-radius:99px;padding:7px 14px;font-size:14px;font-weight:700;color:#fff}
+.save-list{display:grid;gap:14px}
+.save-it{background:#fff;color:var(--ink);border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start}
+.save-it i{font-style:normal;width:52px;height:52px;border-radius:14px;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:24px}
+.save-it h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.save-it p{font-size:14.5px;color:var(--soft);margin-top:3px}
+.save-note{margin-top:22px;font-size:13px;color:#8F9AC0;line-height:1.7}
+@media (max-width:1000px){.save-box{grid-template-columns:minmax(0,1fr)}.save{padding:72px 0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
 /* ===== v3 hero slider ===== */
@@ -414,6 +435,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap nav">
     <a class="logo" href="#top"><b>M</b>AI 업무 자동화 <span>경영진 코칭</span></a>
     <nav class="menu">
+      <a href="#save">도입 효과</a>
       <a href="#for">코칭 대상</a>
       <a href="#curriculum">커리큘럼</a>
       <a href="#screens">실제 화면</a>
@@ -483,6 +505,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a class="btn btn-g" href="#contact" data-chat>💬 채팅 상담</a>
     </div>
     <p class="ex-note">※ 대화 화면은 이해를 돕기 위한 예시이며, 금액·거래처는 가상의 값입니다.</p>
+  </div>
+</section>
+
+<section class="save" id="save">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">도입 효과</span>
+      <h2 class="h2">단순 사무직 <em>4~5명 몫</em>의 반복 업무,<br>AI 에이전트가 맡습니다</h2>
+      <p class="sub">경리·세무·기본 법무검토처럼 매일 반복되는 사무 업무를 AI 에이전트에게 넘기면, 그만큼의 인건비를 줄일 수 있습니다.</p>
+    </div>
+    <div class="save-box">
+      <div class="save-num">
+        <small>AI 개념 강의 + 한 번의 세팅으로</small>
+        <b>연 <span>1.5~2억 원</span></b>
+        <p>인건비 절감 효과 (예상)</p>
+        <div class="eq"><span>사무직 4~5명</span><span>× 1인 연 약 4,000만 원</span></div>
+      </div>
+      <div class="save-list">
+        <div class="save-it"><i>🧾</i><div><h3>단순 경리 업무</h3><p>발주서·견적서·거래명세서 작성, 입금 확인과 미수금 정리, 일일 매출 보고를 자동으로 처리합니다.</p></div></div>
+        <div class="save-it"><i>🏛️</i><div><h3>세무 업무</h3><p>세금계산서 발행 준비, 매입·매출 자료 정리, 신고 일정 알림까지 에이전트가 챙깁니다.</p></div></div>
+        <div class="save-it"><i>⚖️</i><div><h3>기본 법무 검토</h3><p>계약서의 위험 조항을 1차로 찾아 표시하고, 수정이 필요한 부분을 정리해 드립니다.</p></div></div>
+      </div>
+    </div>
+    <p class="save-note">※ 절감액은 1인 인건비를 연 약 4,000만 원(급여·4대보험·퇴직금 등 포함)으로 가정한 예상치이며, 회사의 업무량과 업종에 따라 달라집니다. AI 사용료는 별도입니다.<br>※ 세무 신고와 법률 판단의 최종 확인은 세무사·변호사 등 전문가가 해야 합니다.</p>
   </div>
 </section>
 
