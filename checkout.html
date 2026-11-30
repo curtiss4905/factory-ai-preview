@@ -128,6 +128,11 @@ h1{font-size:27px; font-weight:800; letter-spacing:-.03em; margin-bottom:6px}
       <label for="cust-phone">연락처 <span class="opt">(일정 조율 안내)</span></label>
       <input id="cust-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required aria-describedby="cust-err">
     </div>
+    <div class="field">
+      <label for="cust-memo">고민되시는 점 · 자동화하고 싶은 업무 <span class="opt">(선택 · 3,000자 이내)</span></label>
+      <textarea id="cust-memo" maxlength="3000" rows="6" placeholder="예) 매달 거래처 30곳 세금계산서 발행과 입금 확인에 직원 1명이 하루 이상 씁니다. / 견적서를 엑셀로 매번 새로 만드는데 자동화하고 싶어요. / AI를 써 보고 싶은데 무엇부터 해야 할지 모르겠습니다." style="width:100%;font:inherit;font-size:15px;line-height:1.6;padding:12px 14px;border:1px solid var(--border,#E4E9F2);border-radius:12px;resize:vertical;min-height:140px;box-sizing:border-box"></textarea>
+      <div id="memo-count" style="text-align:right;font-size:12.5px;color:var(--muted);margin-top:4px">0 / 3,000자</div>
+    </div>
     <div id="cust-err" role="alert" aria-live="polite" style="font-size:13px; color:#d92d20; margin-top:8px; display:none"></div>
     <div class="sel-block" style="margin-top:16px">
       <span class="sl">결제 방법</span>
@@ -177,6 +182,7 @@ h1{font-size:27px; font-weight:800; letter-spacing:-.03em; margin-bottom:6px}
   function seg(id, attr, fn){ var s=$(id); s.addEventListener("click",function(e){ var b=e.target.closest("button["+attr+"]"); if(!b) return; [].forEach.call(s.querySelectorAll("button"),function(x){x.classList.remove("on");}); b.classList.add("on"); fn(b.getAttribute(attr)); refresh(); }); }
   seg("seg-people","data-val",function(v){people=+v;}); seg("seg-sessions","data-val",function(v){sessions=+v;});
   refresh(); $("payment-button").disabled=false;
+  $("cust-memo").addEventListener("input",function(){ if(this.value.length>3000) this.value=this.value.slice(0,3000); var n=this.value.length; $("memo-count").textContent=n.toLocaleString("ko-KR")+" / 3,000자"; });
 
   function val(id){ var e=$(id); return e?e.value.trim():""; }
   function summary(){
@@ -184,6 +190,7 @@ h1{font-size:27px; font-weight:800; letter-spacing:-.03em; margin-bottom:6px}
       "구성: "+people+"인 × "+sessions+"회 (1회 5시간 방문)","공급가: "+won(b.supply)+(b.discount?" / 2인 할인 -"+won(b.discount):""),"부가세: "+won(b.vat),"입금 금액: "+won(b.total),
       "결제: 계좌이체 / 세금계산서 발행","사업자: "+val("biz-num")+" "+val("biz-name")+" / 대표 "+val("biz-ceo")+" / "+val("biz-email")+(val("biz-addr")?" / "+val("biz-addr"):"")+(val("biz-type")?" / "+val("biz-type"):""),
       "취소·환불 규정 동의: 예"];
+    if(val("cust-memo")) lines.push("", "[고민 · 자동화하고 싶은 업무]", val("cust-memo"));
     return lines.join("\n");
   }
   function check(){
@@ -207,7 +214,9 @@ h1{font-size:27px; font-weight:800; letter-spacing:-.03em; margin-bottom:6px}
     b1.onclick=function(){ try{ ChannelIO('openChat', undefined, s); }catch(e){ ChannelIO('showMessenger'); } };
     var b2=document.createElement("a"); b2.className="pay-btn"; b2.textContent="✉️ 이메일로 신청 보내기"; b2.style.cssText="display:block;text-align:center;text-decoration:none;margin-top:10px;background:#fff;color:var(--accent);border:1px solid var(--accent);box-shadow:none";
     b2.href="mailto:dhdnrj12@naver.com?subject="+encodeURIComponent("[AI 경영진 코칭] 수강 신청 - "+(val("cust-co")||val("cust-name")))+"&body="+encodeURIComponent(s);
-    box.appendChild(h); box.appendChild(p1); box.appendChild(pre); box.appendChild(b1); box.appendChild(b2);
+    var b3=document.createElement("button"); b3.type="button"; b3.className="pay-btn"; b3.textContent="📋 신청 내용 복사"; b3.style.cssText="margin-top:10px;background:#fff;color:var(--fg-2);border:1px solid var(--border);box-shadow:none";
+    b3.onclick=function(){ (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){b3.textContent="✓ 복사했어요 — 채팅·메일에 붙여넣어 주세요";},function(){var r=document.createRange();r.selectNodeContents(pre);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);b3.textContent="내용을 선택했어요 — 복사해 주세요";}); };
+    box.appendChild(h); box.appendChild(p1); box.appendChild(pre); box.appendChild(b1); box.appendChild(b2); box.appendChild(b3);
     box.scrollIntoView({behavior:"smooth",block:"start"});
   });
 })();
